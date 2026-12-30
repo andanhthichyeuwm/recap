@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp recap 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--nen:#14213d;--giay:#fffdf7;--muc:#1d2b4f;--do:#c8323c;--vang:#ffd166}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--nen);color:var(--giay);font:16px/1.7 "Be Vietnam Pro",sans-serif;text-align:center}
+h1,h2{font-family:"Dancing Script",cursive;line-height:1.3}
+section{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:48px 20px}
+h2{font-size:2.6rem;color:var(--vang)}
+#bia{perspective:1200px}
+#thiep{width:min(300px,85vw);aspect-ratio:3/4;background:var(--do);color:var(--giay);border:2px solid var(--vang);outline:8px solid var(--do);border-radius:6px;cursor:pointer;font:inherit;transform-origin:left;transition:transform 1.1s,opacity 1.1s}
+#thiep b{display:block;font:700 3rem/1.3 "Dancing Script",cursive}
+#thiep{animation:nhun 2.4s ease-in-out infinite}
+#thiep.mo{animation:none;transform:rotateY(-130deg) scale(1.15);opacity:0}
+@keyframes nhun{50%{translate:0 -10px}}
+.hat{position:fixed;left:50%;top:50%;pointer-events:none;color:var(--vang);z-index:9}
+#loe{position:fixed;inset:0;background:var(--giay);clip-path:circle(0 at 50% 50%);pointer-events:none;z-index:8;transition:clip-path .9s ease-in,opacity 1s}
+#loe.no{clip-path:circle(150% at 50% 50%)}
+.hien{opacity:0;transform:translateY(40px) scale(.96);transition:opacity 1.2s,transform 1.2s}
+.hien.ra{opacity:1;transform:none}
+#trong{display:none}
+.anh{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;width:min(900px,100%)}
+figure{background:var(--giay);color:var(--muc);padding:10px 10px 14px}
+figure img,.trong-anh{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.trong-anh{display:grid;place-items:center;background:#dde3f0;padding:12px}
+.thu-ds{display:grid;gap:20px;justify-items:center;width:100%}
+.thu{background:var(--giay);color:var(--muc);padding:32px 24px;width:min(560px,100%);white-space:pre-line;border-radius:4px}
+.dem{display:flex;gap:12px}
+.dem div{min-width:70px;border-bottom:3px solid var(--do);font-size:.9rem}
+.dem b{display:block;font-size:2.2rem;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){#thiep{animation:none;transition:none}.hien{opacity:1;transform:none;transition:none}}
+/* bản nâng cấp */
+body{background:radial-gradient(ellipse at 50% 0,#3b2a63,#14213d 55%,#090e22) fixed;overflow-x:hidden}
+#troi{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+h2{font-size:clamp(2.4rem,9vw,4rem);background:linear-gradient(100deg,#e8b54a 30%,#fff6d5 50%,#e8b54a 70%) 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 8px;animation:anhKim 4s linear infinite}
+@keyframes anhKim{to{background-position:-200% 0}}
+#thiep{background:linear-gradient(145deg,#e04450,#8f1425);outline:0;border:3px solid var(--vang);border-radius:14px;box-shadow:inset 0 0 0 8px #a81d30,inset 0 0 0 10px var(--vang),0 0 50px #ffd16666,0 30px 60px #0008}
+#thiep::before{content:"✿";display:grid;place-items:center;width:84px;height:84px;margin:0 auto 20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0b8,#d99a22);color:#8f1425;font-size:3rem}
+figure{border-radius:4px;box-shadow:0 18px 40px #0007;rotate:-2.5deg}
+figure:nth-child(even){rotate:2.5deg}
+figcaption{font:700 1.4rem "Dancing Script",cursive;padding-top:8px}
+.thu{background:#ffffff14;color:var(--giay);border:1px solid #ffd16688;border-radius:18px;box-shadow:0 0 30px #ffd16622;backdrop-filter:blur(6px);font-size:1.1rem}
+.dem{flex-wrap:wrap;justify-content:center}
+.dem div{min-width:76px;padding:12px 8px;border:1px solid var(--vang);border-radius:12px;background:#ffffff12;box-shadow:0 0 24px #ffd16633}
+.dem b{color:var(--vang)}
+@media(prefers-reduced-motion:reduce){h2{animation:none}}
+/* chọn ảnh + nội dung dài */
+#bia{gap:28px}
+#chon{display:inline-block;padding:12px 26px;border:2px dashed var(--vang);border-radius:99px;cursor:pointer;color:var(--vang);font-weight:600}
+#chon:focus-within{outline:3px solid #fff}
+#tep{position:absolute;opacity:0;width:1px;height:1px}
+#xemTruoc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:340px}
+#xemTruoc img{width:58px;height:58px;object-fit:cover;border:2px solid #fff;border-radius:6px;animation:bat .5s backwards}
+@keyframes bat{from{scale:0;rotate:-30deg}}
+#thiep:disabled:not(.mo){filter:grayscale(.6) brightness(.8);cursor:not-allowed;animation:none}
+#thiep.lac{animation:lac .4s 2}
+@keyframes lac{25%{translate:-10px}75%{translate:10px}}
+.thu{white-space:pre-line;text-align:left;line-height:1.9}
+.chieu{position:relative;width:min(420px,100%);aspect-ratio:4/5;border:8px solid var(--giay);border-radius:8px;overflow:hidden;box-shadow:0 0 60px #ffd16655}
+.chieu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1;transition:opacity 1.2s,scale 5s linear}
+.chieu img.on{opacity:1;scale:1.15}
+.hu{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:520px}
+.hu button,#cuoi{font:600 1rem "Be Vietnam Pro",sans-serif;border:1px solid var(--vang);border-radius:99px;padding:12px 22px;background:#ffffff14;color:var(--giay);cursor:pointer}
+#loiHu{font:700 1.8rem/1.5 "Dancing Script",cursive;min-height:6rem;max-width:520px;color:var(--vang)}
+#cuoi{background:var(--do);font-size:1.2rem;animation:tim 1.4s ease-in-out infinite}
+@keyframes tim{50%{scale:1.08}}
+h2.hien{transform:scale(.6)} h2.hien.ra{transform:none}
+.thu:nth-child(odd).hien:not(.ra){transform:translateX(-60px)}
+.thu:nth-child(even).hien:not(.ra){transform:translateX(60px)}
+figure.hien:not(.ra){transform:rotateY(80deg) scale(.8)}
+#tien{position:fixed;top:0;left:0;height:4px;width:0;background:var(--vang);z-index:10}
+.bay{position:fixed;bottom:-60px;pointer-events:none;z-index:1;animation:bay linear forwards}
+@keyframes bay{to{translate:40px -115vh;rotate:25deg}}
+.sao-bang{position:fixed;width:120px;height:2px;background:linear-gradient(90deg,transparent,#fff);rotate:25deg;pointer-events:none;animation:bang 1.2s ease-in forwards}
+@keyframes bang{to{translate:300px 140px;opacity:0}}
+.tia{position:fixed;pointer-events:none;color:var(--vang);z-index:9;animation:tia .8s forwards}
+@keyframes tia{to{translate:0 30px;scale:.2;opacity:0}}
+@media(prefers-reduced-motion:reduce){#cuoi,#thiep.lac{animation:none}.chieu img{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="troi" aria-hidden="true"></canvas>
+<audio id="nhac" loop autoplay></audio>
+
+<section id="bia">
+  <button id="thiep" disabled><b>Gửi bạn<br>2026</b><span id="nhan">Chọn ảnh để mở khóa</span></button>
+  <label id="chon">📷 Chọn ảnh kỷ niệm<input type="file" id="tep" accept="image/*" multiple></label>
+  <div id="xemTruoc"></div>
+</section>
+
+<main id="trong">
+  <section><h2>Gửi bạn, người vừa đi qua 2026</h2><div class="thu-ds" id="moDau"></div></section>
+  <section><h2>Thước phim của bạn</h2><div class="chieu" id="chieu"></div></section>
+  <section><h2>Recap 2026</h2><div class="anh" id="anh"></div></section>
+  <section><h2>Một năm, bốn mùa</h2><div class="thu-ds" id="mua"></div></section>
+  <section><h2>Điều 2026 để lại</h2><div class="thu-ds" id="hoc"></div></section>
+  <section><h2>Thi vào lớp 10 thật tốt nhé</h2><div class="thu-ds" id="thi"></div></section>
+  <section><h2 id="tenDem"></h2><div class="dem" id="dem"></div></section>
+  <section><h2>Hũ điều ước</h2><div class="hu" id="hu"></div><p id="loiHu" aria-live="polite">Chạm vào một chiếc phong bì nhé</p></section>
+  <section><h2>Chúc mừng năm mới 2027</h2><div class="thu-ds" id="namMoi"></div><button id="cuoi">Gửi một điều ước lên trời ✨</button></section>
+</main>
+<div id="tien"></div>
+<div id="loe"></div>
+
+<script>
+// ====== BẠN SỬA Ở ĐÂY (nhạc, lời chúc, ngày đếm ngược, ảnh) ======
+const NHAC = "tet.mp3";
+const LOI_MO_DAU = [
+  "Trước khi sang một năm mới, mình muốn bạn dừng lại một chút.\nNhìn lại đi, bạn đã đi được một quãng đường dài hơn bạn nghĩ đấy.",
+  "Có những ngày bạn cười đến đau bụng.\nCó những ngày bạn mệt mà chẳng kể với ai.\nNgày nào cũng góp một phần làm nên bạn của hôm nay."
+];
+const LOI_MUA = [
+  "🌸 Mùa xuân\nNhững khởi đầu còn bỡ ngỡ, những lời hứa với chính mình. Dù giữ được hay chưa, bạn cũng đã dám mong.",
+  "☀️ Mùa hạ\nNắng gắt, ve kêu, những buổi chiều dài. Có những niềm vui lúc đó thấy bình thường, sau này mới biết là quý.",
+  "🍂 Mùa thu\nMột năm học mới, cuối cấp rồi. Bàn ghế vẫn vậy mà ai cũng biết thời gian bên nhau đang đếm ngược.",
+  "❄️ Mùa đông\nTrời se lạnh, bài vở dày hơn. Cảm ơn bạn vì đã không bỏ cuộc."
+];
+const LOI_HOC = [
+  "Không cần giỏi ngay. Mỗi ngày tiến một chút là đủ.",
+  "Người ở lại bên bạn lúc khó khăn là món quà lớn nhất.",
+  "Mệt thì nghỉ. Nghỉ không phải là thua.",
+  "Hãy nói lời cảm ơn với bố mẹ, thầy cô và bạn bè khi còn có thể nói trực tiếp.",
+  "Và nhớ dịu dàng với chính mình nữa."
+];
+const LOI_UOC = [
+  "Ngủ đủ giấc, ăn đủ bữa, cười đủ nhiều.",
+  "Đề thi trúng đúng phần bạn đã ôn kỹ.",
+  "Tình bạn này đi cùng ta thật lâu.",
+  "Gia đình luôn bình an.",
+  "Bạn sẽ tự hào về mình."
+];
+const LOI_NAM_MOI = [
+  "Chúc bạn năm mới thật nhiều sức khỏe và niềm vui.",
+  "Mong năm 2027 mang đến cho bạn những điều dịu dàng nhất.",
+  "Chúc gia đình bạn bình an, hạnh phúc, đủ đầy.",
+  "Chúc bạn luôn cười thật tươi và gặp nhiều may mắn."
+];
+const LOI_THI = [
+  "Chúc bạn ôn thi chăm chỉ mà vẫn nhớ nghỉ ngơi.",
+  "Vào phòng thi thật bình tĩnh, học đâu nhớ đó nhé.",
+  "Gặp câu khó thì hít một hơi thật sâu, làm câu dễ trước rồi quay lại.",
+  "Mong bạn đỗ vào ngôi trường mình mơ ước!",
+  "Dù kết quả ra sao, một bài thi không đo hết được con người bạn. Sự cố gắng của bạn là thật."
+];
+const TEN_DEM = "Đếm ngược đến ngày thi";
+const NGAY_DEM = "2027-06-01T00:00";   // năm-tháng-ngàyTgiờ:phút (ngày tạm, hãy đổi)
+const ANH = ["Một khoảnh khắc đáng nhớ", "Những ngày đi học", "Nụ cười năm ấy", "Những người thương", "Chuyến đi của chúng ta", "Giữ mãi nhé"];  // chú thích ảnh
+// ===========================
+
+const $ = id => document.getElementById(id);
+const nhac = $("nhac");
+nhac.src = NHAC;
+const phat = () => nhac.play().catch(() => {});
+phat();
+// Trình duyệt chặn tự phát thì nhạc chạy ngay lần chạm đầu tiên
+["pointerdown","keydown"].forEach(k => addEventListener(k, phat, {once:true}));
+
+let anhChon = [];
+$("tep").onchange = e => {
+  const tep = [...e.target.files].filter(f => f.type.startsWith("image/")).slice(0, 12);
+  if (!tep.length) return;
+  anhChon.forEach(URL.revokeObjectURL);
+  anhChon = tep.map(f => URL.createObjectURL(f));
+  $("xemTruoc").replaceChildren(...anhChon.map((u, i) => {
+    const img = new Image(); img.src = u; img.alt = "Ảnh đã chọn " + (i + 1);
+    img.style.animationDelay = i * .08 + "s"; return img;
+  }));
+  $("thiep").disabled = false;
+  $("nhan").textContent = "Bấm để mở thiệp";
+  phat();
+};
+function dungAnh() {
+  anhChon.forEach((u, i) => {
+    const f = document.createElement("figure"), img = new Image(), c = document.createElement("figcaption");
+    img.src = u;
+    img.alt = c.textContent = ANH[i % ANH.length];
+    f.append(img, c); $("anh").append(f);
+    const p = new Image(); p.src = u; p.alt = ""; if (!i) p.className = "on"; $("chieu").append(p);
+  });
+  let n = 0;
+  setInterval(() => {
+    const ds = $("chieu").children;
+    ds[n].classList.remove("on"); n = (n + 1) % ds.length; ds[n].classList.add("on");
+  }, 3500);
+}
+LOI_UOC.forEach((loi, i) => {
+  const b = document.createElement("button");
+  b.textContent = "💌 Điều ước " + (i + 1);
+  b.onclick = () => { $("loiHu").textContent = loi; banHat(); };
+  $("hu").append(b);
+});
+$("cuoi").onclick = () => {
+  banHat(); for (let i = 0; i < 6; i++) setTimeout(phaoHoa, i * 250);
+  for (let i = 0; i < 20; i++) setTimeout(() => tha("🏮"), i * 150);
+};
+function tha(chu) {
+  const e = document.createElement("span");
+  e.className = "bay"; e.textContent = chu;
+  e.style.cssText = `left:${Math.random()*95}%;font-size:${16+Math.random()*24}px;animation-duration:${6+Math.random()*5}s`;
+  e.onanimationend = () => e.remove();
+  document.body.append(e);
+}
+function saoBang() {
+  const e = document.createElement("i");
+  e.className = "sao-bang"; e.style.left = Math.random()*70 + "%"; e.style.top = Math.random()*40 + "%";
+  e.onanimationend = () => e.remove(); document.body.append(e);
+}
+let lanTia = 0;
+["pointermove","pointerdown"].forEach(k => addEventListener(k, e => {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches || e.timeStamp - lanTia < 70) return;
+  lanTia = e.timeStamp;
+  const t = document.createElement("span");
+  t.className = "tia"; t.textContent = "✦"; t.style.left = e.clientX + "px"; t.style.top = e.clientY + "px";
+  t.onanimationend = () => t.remove(); document.body.append(t);
+}));
+addEventListener("scroll", () => $("tien").style.width = scrollY / (document.body.scrollHeight - innerHeight) * 100 + "%");
+
+$("tenDem").textContent = TEN_DEM;
+[["moDau", LOI_MO_DAU], ["mua", LOI_MUA], ["hoc", LOI_HOC], ["namMoi", LOI_NAM_MOI], ["thi", LOI_THI]].forEach(([id, ds]) => ds.forEach(chu => {
+  const p = document.createElement("p");
+  p.className = "thu"; p.textContent = chu; $(id).append(p);
+}));
+
+const it = matchMedia("(prefers-reduced-motion:reduce)").matches;
+let dung = 0;   // tạm dừng tự trôi khi người xem chạm hoặc cuộn
+["wheel","touchstart","touchmove","pointerdown","keydown"].forEach(k =>
+  addEventListener(k, () => dung = performance.now() + 3000, {passive:true}));
+
+function tuTroi() {
+  const TOC_DO = 45;   // tốc độ trôi (pixel mỗi giây)
+  let truoc = performance.now(), y = 0;
+  requestAnimationFrame(function buoc(t) {
+    const dt = Math.min(t - truoc, 50) / 1000; truoc = t;
+    if (t < dung) y = scrollY;
+    else { y += TOC_DO * dt; scrollTo(0, y); }
+    if (scrollY + innerHeight < document.body.scrollHeight - 2) requestAnimationFrame(buoc);
+  });
+}
+
+// Nền sao, hoa đào rơi và pháo hoa
+const cv = $("troi"), c = cv.getContext("2d");
+let W, H, lua = [];
+const co = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+co(); addEventListener("resize", co);
+const sao = Array.from({length:110}, () => [Math.random(), Math.random(), Math.random()*1.6+.3]);
+const hoa = Array.from({length:26}, () => ({x:Math.random(), y:Math.random(), r:Math.random()*5+4, v:Math.random()*.0006+.0004}));
+function phaoHoa() {
+  const x = W*(.15+Math.random()*.7), y = H*(.12+Math.random()*.35);
+  const mau = `hsl(${Math.random()*360},95%,68%)`;
+  for (let i = 0; i < 60; i++) {
+    const g = i/60*6.283, v = 1+Math.random()*3;
+    lua.push({x, y, dx:Math.cos(g)*v, dy:Math.sin(g)*v, s:1, mau});
+  }
+}
+function ve(t) {
+  c.clearRect(0,0,W,H);
+  c.fillStyle = "#fff";
+  sao.forEach(([x,y,r], i) => { c.globalAlpha = .4+.6*Math.abs(Math.sin(t/900+i)); c.fillRect(x*W, y*H, r, r); });
+  c.globalAlpha = .85; c.fillStyle = "#ffb3c6";
+  hoa.forEach((h, i) => {
+    h.y = (h.y+h.v)%1.05;
+    c.beginPath(); c.ellipse(h.x*W+Math.sin(t/1200+i)*30, h.y*H-20, h.r, h.r*.55, t/900+i, 0, 6.283); c.fill();
+  });
+  lua = lua.filter(l => (l.s -= .012) > 0);
+  lua.forEach(l => {
+    l.x += l.dx; l.y += l.dy; l.dy += .03; l.dx *= .985;
+    c.globalAlpha = l.s; c.fillStyle = l.mau;
+    c.beginPath(); c.arc(l.x, l.y, 2.2, 0, 6.283); c.fill();
+  });
+  c.globalAlpha = 1;
+  requestAnimationFrame(ve);
+}
+if (!it) requestAnimationFrame(ve);
+
+function banHat() {
+  for (let i = 0; i < 40; i++) {
+    const h = document.createElement("span");
+    h.className = "hat"; h.textContent = i % 2 ? "✦" : "❤";
+    document.body.append(h);
+    const g = Math.random() * 6.28, r = 100 + Math.random() * 300;
+    h.animate([{transform:"translate(0,0)", opacity:1},
+      {transform:`translate(${Math.cos(g)*r}px,${Math.sin(g)*r}px) scale(2)`, opacity:0}],
+      {duration:1600, easing:"ease-out", fill:"forwards"}).onfinish = () => h.remove();
+  }
+}
+
+$("thiep").onclick = () => {
+  dungAnh();
+  $("thiep").disabled = true;
+  phat();
+  $("thiep").classList.add("mo");
+  if (!it) { banHat(); setTimeout(() => $("loe").classList.add("no"), 500); }
+  setTimeout(() => {
+    $("bia").style.display = "none";
+    $("trong").style.display = "block";
+    scrollTo(0, 0);
+    $("loe").style.opacity = 0;
+    const xem = new IntersectionObserver(ds => ds.forEach(d => {
+      if (d.isIntersecting) d.target.classList.add("ra");
+    }));
+    document.querySelectorAll("h2,.thu,figure,.dem,.chieu,.hu").forEach(e => { e.classList.add("hien"); xem.observe(e); });
+    dung = 0;
+    if (!it) { phaoHoa(); setTimeout(phaoHoa, 500); setInterval(phaoHoa, 2600); setInterval(() => tha(["❤","🌸","✨","🏮"][Math.random()*4|0]), 700); setInterval(saoBang, 3000); }
+    if (!it) setTimeout(tuTroi, 1500);
+  }, 1500);
+};
+
+const dich = NGAY_DEM;
+function dem() {
+  const s = Math.max(0, Math.floor((new Date(dich) - Date.now()) / 1000));
+  const phan = [[Math.floor(s/86400),"ngày"], [Math.floor(s/3600)%24,"giờ"], [Math.floor(s/60)%60,"phút"], [s%60,"giây"]];
+  $("dem").innerHTML = phan.map(([n,t]) => `<div><b>${String(n).padStart(2,"0")}</b>${t}</div>`).join("");
+}
+dem();
+setInterval(dem, 1000);
+</script>
+</body>
+</html>
+<!-- Khung bình chọn và hiển thị danh sách -->
+<div id="vote-box" style="max-width: 420px; margin: 40px auto; padding: 25px; background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); border-radius: 16px; text-align: center; font-family: sans-serif; color: #fff; border: 1px solid rgba(255,255,255,0.2);">
+  <h3 style="margin-bottom: 15px; font-size: 1.25rem;"> Đắc An có đẹp trai không? 😎</h3>
+  
+  <input type="text" id="voter-name" placeholder="Nhập tên của bạn..." style="width: 85%; padding: 10px 12px; margin-bottom: 15px; border-radius: 8px; border: none; outline: none; font-size: 14px; color: #333;">
+  
+  <!-- Hàng 5 ngôi sao -->
+  <div id="stars" style="font-size: 36px; cursor: pointer; user-select: none; margin-bottom: 10px;">
+    <span class="star" data-val="1">☆</span>
+    <span class="star" data-val="2">☆</span>
+    <span class="star" data-val="3">☆</span>
+    <span class="star" data-val="4">☆</span>
+    <span class="star" data-val="5">☆</span>
+  </div>
+
+  <p id="status-msg" style="font-size: 14px; color: #ffd700; min-height: 20px; margin-bottom: 20px;"></p>
+
+  <!-- Danh sách những người đã bình chọn -->
+  <div style="text-align: left; background: rgba(0, 0, 0, 0.25); padding: 15px; border-radius: 12px; max-height: 220px; overflow-y: auto;">
+    <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #ffd700; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 6px;">📋 Danh sách đã bình chọn:</h4>
+    <ul id="voter-list" style="list-style: none; padding: 0; margin: 0; font-size: 13px; line-height: 1.8;">
+      <li style="color: #ccc;">Đang tải danh sách...</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  // DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO DƯỚI ĐÂY
+  const SCRIPT_URL = "https://docs.google.com/spreadsheets/d/1C9DfUIsptAWgeadzEjvei5ritdaQmQehOqb4rA-G4EA/edit?gid=0#gid=0";
+
+  const stars = document.querySelectorAll('.star');
+  const statusMsg = document.getElementById('status-msg');
+  const nameInput = document.getElementById('voter-name');
+  const voterList = document.getElementById('voter-list');
+
+  // Tải danh sách đã bình chọn ngay khi mở trang
+  function loadVotes() {
+    fetch(SCRIPT_URL)
+      .then(res => res.json())
+      .then(data => {
+        voterList.innerHTML = "";
+        if (data.length === 0) {
+          voterList.innerHTML = "<li style='color: #ccc;'>Chưa có ai bình chọn. Hãy là người đầu tiên!</li>";
+          return;
+        }
+        // Đảo ngược để người mới bình chọn hiện lên trên cùng
+        data.reverse().forEach(item => {
+          const starIcons = "⭐".repeat(item.sao);
+          const li = document.createElement("li");
+          li.style.borderBottom = "1px dashed rgba(255,255,255,0.1)";
+          li.style.padding = "4px 0";
+          li.innerHTML = `<strong>${item.ten}</strong> đã chấm <strong>${item.sao} sao</strong> ${starIcons}`;
+          voterList.appendChild(li);
+        });
+      })
+      .catch(() => {
+        voterList.innerHTML = "<li style='color: #ff8080;'>Chưa kết nối được dữ liệu (Hãy kiểm tra lại link Script).</li>";
+      });
+  }
+
+  // Hiệu ứng sáng sao từ 1 đến 5
+  stars.forEach(star => {
+    star.addEventListener('mouseover', function() {
+      const val = this.getAttribute('data-val');
+      stars.forEach(s => {
+        s.innerText = s.getAttribute('data-val') <= val ? '★' : '☆';
+        s.style.color = s.getAttribute('data-val') <= val ? '#ffd700' : '#ccc';
+      });
+    });
+
+    // Bấm chọn sao
+    star.addEventListener('click', function() {
+      const rating = this.getAttribute('data-val');
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        statusMsg.innerText = "⚠️ Bạn nhập tên trước khi bấm sao nhé!";
+        nameInput.focus();
+        return;
+      }
+
+      statusMsg.innerText = "⏳ Đang lưu bình chọn...";
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({ ten: name, sao: rating })
+      })
+      .then(() => {
+        statusMsg.innerText = `✅ Đã lưu! Cảm ơn ${name} đã chấm ${rating} sao.`;
+        nameInput.value = "";
+        loadVotes(); // Cập nhật lại danh sách hiển thị ngay lập tức
+      })
+      .catch(() => {
+        statusMsg.innerText = "❌ Có lỗi xảy ra, thử lại nhé!";
+      });
+    });
+  });
+
+  // Chạy hàm tải danh sách khi mới vào web
+  loadVotes();
+</script>
